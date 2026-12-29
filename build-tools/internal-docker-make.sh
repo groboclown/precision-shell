@@ -72,6 +72,8 @@ case "${BUILD_MODE}" in
                     cmd_arg="-DUSE_ENVIRONMENT_INPUT"
                 elif [ ${cmd} = "reqargs" ] ; then
                     cmd_arg="-DREQUIRE_FULL_CMD"
+                elif [ ${cmd} = "newline-and" ] ; then
+                    cmd_arg="-DNEWLINE_AND"
                 else
                     cmd_arg="$( echo ${cmd^^} | tr - _ )"
                     cmd_arg="-DUSE_CMD_${cmd_arg}"
