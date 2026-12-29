@@ -67,6 +67,10 @@ STREAMING_INPUT = -DUSE_STREAMING_INPUT
 REQUIRE_FULL_CMD = -DREQUIRE_FULL_CMD
 ENVIRO_INPUT = -DUSE_ENVIRONMENT_INPUT
 
+# Keep newline behavior independent of the selected commands and input modes.
+ifeq ($(NEWLINE_AND),1)
+	CFLAGS += -DNEWLINE_AND
+endif
 
 # END LIST
 

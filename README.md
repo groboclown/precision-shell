@@ -1161,7 +1161,7 @@ Prints the version information to stdout.  Any additional arguments generates an
 
 ### Chaining Commands
 
-Like most shells, you can chain commands together with `&&` and `;`.  `&&` stops the execution if the previous command failed and allows another command after it; and `;` resets the error count to 0 and allows another command to follow it.  If a new line is encountered, that acts like a `;`.  The common shell `||` chain (run if non-zero error code) is not supported; instead, you will need to take advantage of the [if-else](#if-else) command.
+Like most shells, you can chain commands together with `&&` and `;`.  `&&` stops execution if the previous command failed.  `;` resets the error count to 0 and allows another command to follow it.  By default, a newline acts like a `;`.  The common shell `||` chain (run if non-zero error code) is not supported.  Use the [if-else](#if-else) command instead.
 
 ```bash
 $ ls
@@ -1205,7 +1205,9 @@ ERROR is-eq: 2
 passed
 ```
 
-A [future feature](https://github.com/groboclown/precision-shell/issues/14) may allow changing the newline behavior via a compile flag.
+To make newlines behave like `&&`, build with `NEWLINE_AND=1` (compiler flag `-DNEWLINE_AND`).  For example, `make NEWLINE_AND=1 INCLUDE_ALL_COMMANDS=1` builds a shell that stops at the first newline after a failed command.  An explicit `;` still clears the error.
+
+This option applies to `-c` scripts and, when streaming input is enabled, to script files and stdin.  For Docker builds with a custom `COMMANDS` list, include `newline-and` in that list.  The `version` command reports `+newline-and` when enabled.
 
 ### Environment Variables
 
@@ -1241,7 +1243,7 @@ The tool also supports invoking it with the arguments `-c "commands"` to simulat
 The parsing is kept simple, and follows these rules:
 
 * A space, tab (`\t`), and linefeed (`\r`) separates arguments.
-* The parser will interpret newlines (`\n`) like a semi-colon (`;`), which is the ignore-error command separator.  A [future feature](https://github.com/groboclown/precision-shell/issues/14) may allow changing the newline behavior via a compile flag.
+* The parser treats newlines (`\n`) as `;` by default or as `&&` when built with [`NEWLINE_AND=1`](#chaining-commands).
 * Arguments are quoted with `[` and `]` pairs, and can be embedded in each other, so that a command like `echo [a [b]]` will output "a [b]" without needing to escape the `[` and `]` marks.
 * Characters can be escaped by adding a backslash (`\`) character.  `\n` turns into a newline, `\r` into a linefeed, `\t` into a tab, and anything else is the character itself (for example, inserting a backslash is the standard `\\`).
 

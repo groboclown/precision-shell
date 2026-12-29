@@ -94,7 +94,11 @@ struct ArgState *args_setup_tokenizer(const int src_argc, char *src_argv[], int 
         return NULL;
     }
 
+#ifdef NEWLINE_AND
+    ret->newline_replacement = "&&";
+#else
     ret->newline_replacement = ";";
+#endif
 
     // this read buffer memory has its ownership passed to the load_input.
     ret->read_buffer = malloc(sizeof(char) * PARSED_ARG_SIZE);
