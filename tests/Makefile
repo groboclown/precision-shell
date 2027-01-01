@@ -21,9 +21,13 @@ $(OUTDIR)/arg_runner: _arg_runner.c
 	@mkdir -p $(OUTDIR)
 	@$(CC) $(CFLAGS) $(LFLAGS) $? $(LDFLAGS) -o $@
 
+$(OUTDIR)/test_server: test_server.c
+	@mkdir -p $(OUTDIR)
+	@$(CC) $(CFLAGS) $(LFLAGS) $? $(LDFLAGS) -o $@
+
 tests: $(CMDS)
 
-$(CMDS): $(OUTDIR)/arg_runner
+$(CMDS): $(OUTDIR)/arg_runner $(OUTDIR)/test_server
 	@echo "========================================================================"
 	@test -f $(BINDIR)/$@ || ( ls -l $(BINDIR) ; >&2 echo "Did not compile $(BINDIR)/$@" ; exit 1 )
 	@echo "Testing $@"
@@ -32,7 +36,7 @@ $(CMDS): $(OUTDIR)/arg_runner
 	@TEST_TMP_DIR=$(OUTDIR)/$@ PRESH=$(BINDIR)/$@ $(CURDIR)/all.sh
 
 .PHONY: $(TEST_SCRIPTS)
-$(TEST_SCRIPTS): $(OUTDIR)/arg_runner
+$(TEST_SCRIPTS): $(OUTDIR)/arg_runner $(OUTDIR)/test_server
 	@mkdir -p $(OUTDIR)/$@
 	@cp $(OUTDIR)/arg_runner $(OUTDIR)/$@/arg_runner
 	@TEST_TMP_DIR=$(OUTDIR)/$(word 1, $(CMDS)) PRESH=$(BINDIR)/$(word 1, $(CMDS)) $(CURDIR)/run.sh $@

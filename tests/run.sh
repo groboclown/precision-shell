@@ -37,7 +37,7 @@ here="$( dirname "${myself}" )"
 export UID0=$( id -u ) || exit 1
 export GID0=$( id -g ) || exit 1
 export FS="$( get_abs_filename "${PRESH}" )" || exit 1
-export FS_SERVER="$( dirname "${FS}" )/test_server" || exit 1
+export FS_SERVER="$( dirname "${FS}" )/tests/test_server" || exit 1
 export UTIL_DIR="${here}/_utils"
 
 presh_supports="$( "${FS}" version )" || exit 1
