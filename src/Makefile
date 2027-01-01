@@ -86,7 +86,7 @@ COMMANDS = \
 
 
 .PHONY: all
-all: clean src debug $(OUTDIR)/test_server
+all: clean src debug
 
 
 .PHONY: src
@@ -156,8 +156,3 @@ $(OUTDIR)/presh-shared.so: $(SRC) $(COMMAND_HEADERS_DIR)/command_list.h
 	mkdir -p $(OUTDIR)
 	cat $(SRC) > $(OUTDIR)/_presh-all.c
 	$(SHARED_CC) $(CFLAGS) -std=gnu17 -fPIC $(filter-out -s,$(MINFLAGS)) $(COMMAND_FLAGS) -shared -Wl,-Bsymbolic $(OUTDIR)/_presh-all.c $(LDFLAGS) -o $@
-
-
-$(OUTDIR)/test_server: test_server.c
-	mkdir -p $(OUTDIR)
-	$(CC) $(CFLAGS) $(LFLAGS) $? $(LDFLAGS) -o $@
